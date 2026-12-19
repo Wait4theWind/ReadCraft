@@ -8,6 +8,7 @@ build/
 # environment (never commit real keys)
 .env
 .env.local
+.env.production
 .env.*.local
 
 # logs
