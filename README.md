@@ -7,7 +7,7 @@
 - 粘贴文章，一键分析
 - 逐段英汉对照翻译
 - 结构化分析结果：中英文摘要、难度等级、核心词汇、考点、长难句语法解析
-- 使用浏览器 Web Speech API 朗读文章，支持播放、暂停、继续、停止，语速 0.5x–2x（默认 1x）
+- 朗读文章，支持播放、暂停、继续、停止，语速 0.5x–2x（默认 1x）
 - 朗读前将小数转成英文读法（`7.8` → "seven point eight"），不影响屏幕上的原文；切换语速时从当前位置继续
 - 阅读界面分页签：原文 / 词汇 / 考点 / 长难句 / 总结
 - 安卓 App
@@ -184,7 +184,7 @@ npm run android:apk
 ```bash
 npm run build
 npm run cap:sync
-cd android && gradlew.bat assembleDebug
+cd android && ./gradlew assembleDebug   # Windows: gradlew.bat assembleDebug
 ```
 
 APK 输出路径：`android/app/build/outputs/apk/debug/app-debug.apk`
@@ -211,11 +211,12 @@ npx @capacitor/assets generate --android \
 
 ## 朗读说明
 
-朗读使用浏览器 Web Speech API，不依赖付费 TTS 服务。
+网页端使用浏览器 Web Speech API，安卓端使用 `@capacitor-community/text-to-speech` 调用系统 TTS，都不依赖付费服务。
 
-- Chrome / Edge / Android WebView 支持最完整，包括暂停、继续和多种英文语音
+- 网页端 Chrome / Edge 支持最完整，包括暂停、继续和多种英文语音
 - Safari / iOS 语音较少，且不支持 `pause()`（停止即取消）；播放需要用户先进行操作
-- 文章按句朗读，并带有 watchdog 兜底，因为 Chrome 对长句的 `onend` 事件不可靠
+- 网页端文章按句朗读，并带有 watchdog 兜底，因为 Chrome 对长句的 `onend` 事件不可靠
+- 安卓设备缺少英文语音包时，页面会提示并可以跳转安装
 - 小数在朗读前转换为英文读法（`7.8` → "seven point eight"），页面显示的文字不变
 - 实际语速与设定值可能有轻微差异
 
